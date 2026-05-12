@@ -172,18 +172,18 @@ query_chain_values = [[[1,2,1],[4,3,4],[3,2,1],[1,1,1]],[0,2],[0,0,3,2,5],[0,2],
 
 rect = None
 
-for i in range(len(query_commands)):
-    command = query_commands[i]
-
-    if command == 'SubrectangleQueries':
-        rect = SubrectangleQueries(query_chain_values[i])
-    elif command == 'getValue':
-        rect_value = rect.getValue(query_chain_values[i][0], query_chain_values[i][1])
-        print(rect_value)
-    elif command == 'updateSubrectangle':
-        (row1, col1, row2, col2, new_value) = query_chain_values[i]
-        rect.update_subrectangle(row1, col1, row2, col2, new_value)
-        rect.print_rectangle()
+# for i in range(len(query_commands)):
+#     command = query_commands[i]
+#
+#     if command == 'SubrectangleQueries':
+#         rect = SubrectangleQueries(query_chain_values[i])
+#     elif command == 'getValue':
+#         rect_value = rect.getValue(query_chain_values[i][0], query_chain_values[i][1])
+#         print(rect_value)
+#     elif command == 'updateSubrectangle':
+#         (row1, col1, row2, col2, new_value) = query_chain_values[i]
+#         rect.update_subrectangle(row1, col1, row2, col2, new_value)
+#         rect.print_rectangle()
 
 # 1282. Group the People Given the Group Size They Belong To
 """
@@ -401,3 +401,50 @@ def lengthOfLongestSubstring(s: str) -> int:
     return max_substring_count
 
 # =======================================================================================================
+# 414. Third Maximum Number
+"""
+Given an integer array nums, return the third distinct maximum number in this array. 
+If the third maximum does not exist, return the maximum number.
+
+Input: nums = [3,2,1]
+Output: 1
+Explanation:
+The first distinct maximum is 3.
+The second distinct maximum is 2.
+The third distinct maximum is 1.
+"""
+def third_max_brute_force(nums: List[int]) -> int:
+    s = {nums[0]}
+    p1 = 1
+    while p1 < len(nums):
+        s.add(nums[p1])
+        p1 = p1 + 1
+    count = 3
+    while len(s) > count:
+        s.remove(min(s))
+    if len(s) > 2:
+        return min(s)
+    else:
+        return max(s)
+
+def third_max(nums: List[int]) -> int:
+    s = {nums[0]}
+    p1, count = 1, 1
+    while p1 < len(nums):
+        if nums[p1] not in s:
+            count = count + 1
+            s.add(nums[p1])
+        if count > 3:
+            s.remove(min(s))
+            count = count - 1
+        p1 = p1 + 1
+    if len(s) > 2:
+        return min(s)
+    else:
+        return max(s)
+
+print(third_max([1,1,2]))
+print(third_max([1,2,2,5,3,5]))
+# =======================================================================================================
+
+
