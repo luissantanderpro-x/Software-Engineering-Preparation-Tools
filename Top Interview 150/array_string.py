@@ -158,3 +158,63 @@ def shift_left(arr, k):
 test2 = [1,2,3,4,5] # 6 7
 shift_left(test2, 2)
 print(test2)
+# =======================================================================================================
+# 121. Best Time To Buy and Sell Stock
+
+def max_profit_brute_force(prices: List[int]) -> int:
+    p1, p2 = 0, 1
+    n = len(prices)
+    max_sale = 0
+    while p1 < n:
+        while p2 < n:
+            profit = prices[p2] - prices[p1]
+            if profit > 0 and profit > max_sale:
+                max_sale = profit
+            p2 = p2 + 1
+        p1 = p1 + 1
+        p2 = p1 + 1
+
+    return max_sale
+
+def max_profit(prices: List[int]) -> int:
+    p1, p2, n = 0, 1, len(prices)
+    max_sale = 0
+    while p2 < n:
+        profit = prices[p2] - prices[p1]
+        if prices[p2] < prices[p1]:
+            p1 = p2
+            p2 = p1 + 1
+            continue
+        elif profit > 0 and profit > max_sale:
+            max_sale = profit
+        p2 = p2 + 1
+    return max_sale
+
+# Testing
+# =================
+# print(max_profit([7,6,5,8,3,1]))
+# print(max_profit([7,1,5,3,6,4]))
+# =======================================================================================================
+
+# 122. Best Time to Buy & Sell Stock II
+
+def max_profit_2(prices: List[int]) -> int:
+    p1, p2 = 0, 1
+    n = len(prices)
+    max_sale = 0
+    while p2 < n:
+        profit = prices[p2] - prices[p1]
+        if prices[p2] < prices[p1]:
+            p1 = p2
+            p2 = p1 + 1
+            continue
+        elif profit > 0:
+            max_sale = max_sale + profit
+            p1 = p2
+        p2 = p2 + 1
+    return max_sale
+
+# print(max_profit_2([7,1,5,3,6,4]))
+# print(max_profit_2([1,2,3,4,5,]))
+# print(max_profit_2([7,6,4,3,1]))
+# ======================================================================================

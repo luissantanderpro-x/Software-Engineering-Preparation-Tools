@@ -313,16 +313,16 @@ out = group_anagrams_optimized(strs1)
 out2 = group_anagrams(strs2)
 
 # These are anagrams but since they are different words they have different values.
-print(hash_string('eat'))
-print(hash_string('ate'))
+# print(hash_string('eat'))
+# print(hash_string('ate'))
 
 # These are different words with same chars but different len but a collision was detected same hash value.
 same_chars_different_len = ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
 
-for word in same_chars_different_len:
-    print(hash_string(word))
-print(out)
-print(out2)
+# for word in same_chars_different_len:
+#     print(hash_string(word))
+# print(out)
+# print(out2)
 
 # =======================================================================================================
 # 3. Longest Substring Without Repeating Characters
@@ -443,8 +443,26 @@ def third_max(nums: List[int]) -> int:
     else:
         return max(s)
 
-print(third_max([1,1,2]))
-print(third_max([1,2,2,5,3,5]))
+# print(third_max([1,1,2]))
+# print(third_max([1,2,2,5,3,5]))
 # =======================================================================================================
+
+# 168. Excel Sheet Column Title
+
+def columnTitle(num: int) -> str:
+    alphabet = ['A', 'B', 'C', 'D', 'E', 'F', 'G', "H", "I", "J", "K", "L",
+                "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
+    s = ""
+    while num > 0:
+        r = num % 26
+        if r == 0:
+            r = 26
+            num = num - 26
+        s = alphabet[r -1] + s
+        num = num // 26
+    return s
+
+
+
 
 
