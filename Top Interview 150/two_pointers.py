@@ -30,9 +30,25 @@ def isPalindrome(s: str) -> bool:
         r -= 1
     return True
 
-s = "0P"
-result = isPalindrome(s)
-print(result)
-s = "A man, a plan, a canal: Panama"
-result = isPalindromeWrong(s)
-print(result)
+# s = "0P"
+# result = isPalindrome(s)
+# print(result)
+# s = "A man, a plan, a canal: Panama"
+# result = isPalindromeWrong(s)
+# print(result)
+
+def isSubsequence(s: str, t: str) -> bool:
+    p1, p2 = 0, 0
+    n1, n2 = len(s), len(t)
+    if n1 == 0:
+        return True
+    while p2 < n2:
+        if s[p1] == t[p2]:
+            p1 += 1
+        if p1 == n1:
+            return True
+        p2 = p2 + 1
+    return False
+
+# print(isSubsequence("axc", "ahbgdc"))
+# print(isSubsequence("abc", "ahbgdc"))

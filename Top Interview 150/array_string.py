@@ -218,3 +218,39 @@ def max_profit_2(prices: List[int]) -> int:
 # print(max_profit_2([1,2,3,4,5,]))
 # print(max_profit_2([7,6,4,3,1]))
 # ======================================================================================
+
+# 55. Jump Game
+def can_jump1_not_correct(arr: List[int]) -> bool:
+    n = len(arr)
+    p1, p2 = 0, 1
+    if n == 1:
+        return True
+    while p1 < n and arr[p1] != 0:
+        max_jumps = arr[p1] + p2
+        if max_jumps >= n:
+            return True
+        while p2 < max_jumps:
+            if arr[p2] > max_jumps - p2 and arr[p2] > p1:
+                p1 = p2
+                break
+            p2 = p2 + 1
+        if p2 == max_jumps:
+            p1 = p2 - 1
+        p2 = p1 + 1
+    return False
+
+def can_jump(arr: List[int]) -> bool:
+    p1, max_reach, n = 0, 0, len(arr)
+    if n == 1:
+        return True
+    while p1 < n and p1 <= max_reach:
+        if max_reach >= n - 1:
+            return True
+        if p1 + arr[p1] > max_reach:
+            max_reach = p1 + arr[p1]
+        p1 = p1 + 1
+    return False
+
+print(can_jump([1,1,2,2,0,1,1]))
+print(can_jump([2,3,1,1,4]))
+
