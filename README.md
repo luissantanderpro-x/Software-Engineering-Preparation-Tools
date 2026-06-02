@@ -11,6 +11,8 @@ Software-Engineering-Preparation-Tools/
 │
 ├── Leetcode Easy Problem Sets/
 │   └── array_strings_easy.py        # Easy array & string problems
+│   └── matrix_easy.py               # Matrix based problem sets. 
+│   └── sliding_window_easy.py       # Sliding window based problem sets. 
 │
 ├── Leetcode Medium Problem Sets/
 │   └── array_strings_mediums.py     # Medium array & string problems
