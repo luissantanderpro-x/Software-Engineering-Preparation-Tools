@@ -462,7 +462,48 @@ def columnTitle(num: int) -> str:
         num = num // 26
     return s
 
+# =======================================================================================================
 
+# 202. Happy Number
+
+def isHappyNumber(num: int) -> bool:
+    n = num
+    seen = set()
+    while True:
+        total = 0
+        while n > 0:
+            total += (n % 10) ** 2
+            n //= 10
+        if total == 1: return True
+        if total not in seen:
+            seen.add(total)
+        else:
+            break
+        n = total
+    return False
+
+# Floyds Cycle Detection Algorithm
+class Solution:
+    def isHappy(self, n: int) -> bool:
+
+        def fun(n: int) -> int:
+            n_sum = 0
+            while n > 0:
+                digit  = n % 10          # Extract last digit
+                n_sum += digit * digit   # Add its square
+                n     //= 10             # Remove last digit
+            return n_sum
+
+        slow = n
+        fast = fun(n)   # Start fast one step ahead to avoid trivial slow==fast at init
+
+        while fast != 1 and slow != fast:
+            slow = fun(slow)           # 1 step
+            fast = fun(fun(fast))      # 2 steps
+
+        return fast == 1   # True if reached 1 (happy), False if cycle detected
+
+print(isHappyNumber(16))
 
 
 
